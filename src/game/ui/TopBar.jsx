@@ -47,9 +47,9 @@ export function CameraButtons({ camera }) {
   return (
     <div className="kfloor-card kfloor-cam">
       <button type="button" title="Zoom in" onClick={() => camera.current?.zoomBy(1.25)}>+</button>
-      <button type="button" title="Zoom out" onClick={() => camera.current?.zoomBy(0.8)}>−</button>
+      <button type="button" title="Zoom out" onClick={() => camera.current?.zoomBy(0.8)}>-</button>
       <button type="button" title="Rotate" onClick={() => camera.current?.rotate()}>↻</button>
-      <button type="button" title="Reset view" onClick={() => camera.current?.reset()}>⌂</button>
+      <button type="button" title="Reset view" onClick={() => camera.current?.reset()}>Fit</button>
     </div>
   );
 }

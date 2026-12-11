@@ -16,16 +16,25 @@ const ROTATE_STEP = Math.PI / 4;
 const CAMERA_EASE = 6;
 const HOME = new THREE.Spherical().setFromVector3(new THREE.Vector3(...VIEW_DIR));
 
+const NARROW = 900;
+// On a phone the bottom sheet covers the lower half, so the building is framed in the top half.
+const TOWARDS_CAMERA = new THREE.Vector3(VIEW_DIR[0], 0, VIEW_DIR[2]).normalize();
+
 function fitZoom({ width, height }, footprint, floor) {
   const box = footprintBox(footprint);
   const spanX = box.w + box.d * 0.6 + 12;
   const spanY = box.d * 0.8 + (floor + 1) * STOREY_H + 12;
-  return Math.max(MIN_ZOOM, Math.min((width - 400) / spanX, (height - 120) / spanY));
+  const narrow = width < NARROW;
+  const usableW = narrow ? width - 24 : width - 400;
+  const usableH = narrow ? height * 0.42 : height - 120;
+  return Math.max(MIN_ZOOM, Math.min(usableW / spanX, usableH / spanY));
 }
 
-function homeTarget(footprint, floor) {
+function homeTarget(footprint, floor, size) {
   const box = footprintBox(footprint);
-  return new THREE.Vector3(box.cx + 2, floor * STOREY_H + 1, box.cz + 2);
+  const target = new THREE.Vector3(box.cx + 2, floor * STOREY_H + 1, box.cz + 2);
+  if (size.width < NARROW) target.addScaledVector(TOWARDS_CAMERA, box.d * 0.9 + 10);
+  return target;
 }
 
 function CameraRig({ handle, footprint, floor }) {
@@ -37,7 +46,7 @@ function CameraRig({ handle, footprint, floor }) {
 
   useEffect(() => {
     if (!controls) return undefined;
-    const target = homeTarget(footprint, floor);
+    const target = homeTarget(footprint, floor, size);
     goal.current = { zoom: fitZoom(size, footprint, floor), target };
     if (!started.current) {
       started.current = true;
@@ -63,7 +72,7 @@ function CameraRig({ handle, footprint, floor }) {
         goal.current.target = new THREE.Vector3(x, y, z);
       },
       reset: () => {
-        goal.current = { zoom: fitZoom(size, footprint, floor), target: homeTarget(footprint, floor) };
+        goal.current = { zoom: fitZoom(size, footprint, floor), target: homeTarget(footprint, floor, size) };
         controls.setAzimuthalAngle(HOME.theta);
         controls.setPolarAngle(HOME.phi);
       },
