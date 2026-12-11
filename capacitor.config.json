@@ -1,0 +1,11 @@
+{
+  "appId": "com.kazimanufacturing.tycoon",
+  "appName": "Kazi Tycoon",
+  "webDir": "dist",
+  "backgroundColor": "#eef2ec",
+  "ios": {
+    "contentInset": "never",
+    "preferredContentMode": "mobile",
+    "scrollEnabled": false
+  }
+}
