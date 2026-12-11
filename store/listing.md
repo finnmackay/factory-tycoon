@@ -39,4 +39,4 @@ The app stores the game save on the device only. It collects no data and makes n
 - iPad 13" (2064 x 2752): ipad-1-day, ipad-2-expand
 
 ## Review notes
-Single-player offline game. No login. The tutorial starts on first launch; tap Next through it or Skip.
+Single-player offline game. No login. The tutorial starts on first launch; tap Next through its four steps.
