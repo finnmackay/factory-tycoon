@@ -1,12 +1,12 @@
 # App Store listing
 
-**Name** Kazi Tycoon
+**Name** Factory Tycoon
 **Subtitle** Build a garment factory in Kathmandu
 **Category** Games / Simulation (secondary: Strategy)
 **Age rating** 4+
 **Price** Free
 **Bundle id** com.kazimanufacturing.tycoon
-**SKU** kazi-tycoon-1
+**SKU** factory-tycoon-1
 **Primary language** English (UK)
 
 ## Promotional text

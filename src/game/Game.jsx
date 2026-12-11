@@ -50,7 +50,7 @@ function buildView(state) {
 
 function Tutorial({ step, onNext }) {
   const steps = [
-    ["Welcome to Kazi Tycoon", "You run a tiny garment workshop in Thamel. Orders come in overnight, you accept the ones you can make, and the team sews them through the day."],
+    ["Welcome to Factory Tycoon", "You run a tiny garment workshop in Thamel. Orders come in overnight, you accept the ones you can make, and the team sews them through the day."],
     ["Accept an order", "Open the Inbox on the right. Fabric is paid up front, the rest on delivery. Keep an eye on the deadline: late deliveries cost money and reputation."],
     ["Keep the machines busy", "Three staff, five machines. Hire from the Staff tab so every machine runs, then buy more sewing machines: sewing is always the bottleneck."],
     ["Grow", "When cash allows, buy the plot next door or build a floor on top. Reputation unlocks bigger clients and better prices."],

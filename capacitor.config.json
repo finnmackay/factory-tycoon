@@ -1,6 +1,6 @@
 {
   "appId": "com.kazimanufacturing.tycoon",
-  "appName": "Kazi Tycoon",
+  "appName": "Factory Tycoon",
   "webDir": "dist",
   "backgroundColor": "#eef2ec",
   "ios": {

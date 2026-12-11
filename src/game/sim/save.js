@@ -1,4 +1,4 @@
-const KEY = "kazi-tycoon-save";
+const KEY = "factory-tycoon-save";
 
 export function loadGame() {
   try {

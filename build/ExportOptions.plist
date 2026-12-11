@@ -13,7 +13,7 @@
 	<key>provisioningProfiles</key>
 	<dict>
 		<key>com.kazimanufacturing.tycoon</key>
-		<string>Kazi Tycoon App Store</string>
+		<string>Factory Tycoon App Store</string>
 	</dict>
 	<key>uploadSymbols</key>
 	<true/>
