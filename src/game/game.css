@@ -113,7 +113,7 @@ button.ktycoon-item-main { cursor: pointer; }
 .ktycoon-tutorial h3 { margin: 4px 0 6px; font-size: 20px; font-weight: 600; color: var(--ink); }
 .ktycoon-tutorial p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--ink-2); }
 
-.ktycoon-sheet-tabs { display: none; }
+.ktycoon-hud > .ktycoon-sheet-tabs { display: none; }
 
 @media (max-width: 900px) {
   .ktycoon-hud { display: flex; flex-direction: column; gap: 8px; padding: 8px; }
@@ -124,7 +124,7 @@ button.ktycoon-item-main { cursor: pointer; }
   .ktycoon-top .kfloor-kpi strong, .ktycoon-clock strong { font-size: 16px; }
   .ktycoon-rep { display: none; }
   .ktycoon-hud > .ktycoon-under { position: absolute; top: 84px; left: 8px; flex-direction: row; }
-  .ktycoon-sheet-tabs { display: flex; gap: 4px; margin-top: auto; pointer-events: auto; }
+  .ktycoon-hud > .ktycoon-sheet-tabs { display: flex; gap: 4px; margin-top: auto; pointer-events: auto; }
   .ktycoon-sheet-tabs button {
     padding: 8px 14px; border: 1px solid rgba(255,255,255,.75); border-radius: 999px;
     background: rgba(255,255,255,.8); backdrop-filter: blur(10px); font: 600 12px/1 var(--font); color: var(--ink-3); cursor: pointer;
