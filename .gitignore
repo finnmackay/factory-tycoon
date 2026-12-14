@@ -6,4 +6,5 @@ ios/App/build
 ios/App/output
 build/App.xcarchive
 build/export
+build/sim
 *.xcuserdatad
