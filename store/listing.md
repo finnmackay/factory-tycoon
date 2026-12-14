@@ -7,6 +7,8 @@
 **Price** Free
 **Bundle id** com.kazimanufacturing.tycoon
 **SKU** factory-tycoon-1
+**App Store Connect id** 6847136918
+**Privacy policy** https://finnmackay.github.io/factory-tycoon/privacy.html
 **Primary language** English (UK)
 
 ## Promotional text
