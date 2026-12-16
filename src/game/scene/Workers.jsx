@@ -168,7 +168,7 @@ function Person({ P, worker, footprint, selected, onSelect }) {
           geometry={geometry}
           material={material}
           position={[0, HEIGHT / 2, DEPTH_NUDGE]}
-          onClick={pick.onClick}
+          onClick={onSelect ? pick.onClick : undefined}
           onPointerOver={(e) => { pick.onPointerOver(e); setHovered(true); }}
           onPointerOut={() => { pick.onPointerOut(); setHovered(false); }}
         />

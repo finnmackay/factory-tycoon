@@ -167,9 +167,9 @@ export function Machine({ machine, cloth, selected, onSelect }) {
   const P = palette();
   const Props = PROPS[machine.type];
   return (
-    <group position={machineSpot(machine)} {...pickable(onSelect)}>
+    <group position={machineSpot(machine)} {...(onSelect ? pickable(onSelect) : {})}>
       <Props P={P} cloth={cloth} active={machine.active} />
-      <HitBox size={[2.9, 2.2, 2.4]} position={[0, 1.1, 0.4]} />
+      {onSelect && <HitBox size={[2.9, 2.2, 2.4]} position={[0, 1.1, 0.4]} />}
       {selected && <SelectionRing r={1.7} color={P.mintDeep} position={[0, 0.03, 0.4]} />}
     </group>
   );
@@ -185,6 +185,7 @@ export function SlotTile({ slot, placing, onPlace }) {
   if (!placing) return null;
   return (
     <group position={[x, y + 0.03, z]} {...pickable(onPlace)}>
+      <HitBox size={[SLOT.w, 1.6, SLOT.d]} position={[0, 0.8, 0]} />
       <mesh ref={pulse} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[SLOT.w - 0.3, SLOT.d - 0.3]} />
         <meshBasicMaterial color={P.mint2} transparent opacity={0.4} depthWrite={false} />
@@ -200,7 +201,7 @@ export function MachineTag({ machine, text, tone, onSelect }) {
   const [x, y, z] = machineSpot(machine);
   return (
     <Html center position={[x, y + 2.6, z]} zIndexRange={[4, 0]}>
-      <button type="button" className={`kfloor-chip${tone ? ` ${tone}` : ""}`} onClick={pickableTag(onSelect)}>
+      <button type="button" className={`kfloor-chip${tone ? ` ${tone}` : ""}`} onClick={onSelect ? pickableTag(onSelect) : undefined}>
         {text}
       </button>
     </Html>

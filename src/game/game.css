@@ -132,11 +132,10 @@ button.ktycoon-item-main { cursor: pointer; }
   .ktycoon-sheet-tabs button.is-active { background: var(--dark); border-color: var(--dark); color: #fff; }
   .ktycoon-hud > .ktycoon-sheet-tabs { flex-direction: row; }
   .ktycoon-hud > .ktycoon-overlay { position: absolute; inset: 0; display: grid; }
-  .ktycoon-hud > .ktycoon-banner { position: absolute; width: max-content; max-width: calc(100% - 32px); }
+  .ktycoon-hud > .ktycoon-banner { position: absolute; top: auto; bottom: 52dvh; left: 50%; flex-direction: row; width: max-content; max-width: calc(100% - 32px); }
   .ktycoon-hud > .ktycoon-hud-tr:not(.is-shown), .ktycoon-hud > .ktycoon-hud-bl:not(.is-shown), .ktycoon-hud > .ktycoon-hud-br:not(.is-shown) { display: none; }
-  .ktycoon-hud-tr .ktycoon-panel, .ktycoon-hud-br .ktycoon-panel { max-height: 42dvh; }
+  .ktycoon-hud-tr .ktycoon-panel, .ktycoon-hud-br .ktycoon-panel { height: 42dvh; max-height: 42dvh; }
   .ktycoon-log ul { max-height: 30dvh; overflow-y: auto; }
-  .ktycoon-banner { top: auto; bottom: 60dvh; }
 }
 
 .kfloor-cam button { font: 600 12px/1 var(--font); }

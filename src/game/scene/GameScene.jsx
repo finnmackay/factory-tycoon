@@ -30,11 +30,14 @@ function fitZoom({ width, height }, footprint, floor) {
   return Math.max(MIN_ZOOM, Math.min(usableW / spanX, usableH / spanY));
 }
 
+function phoneOffset(target, size, footprint) {
+  if (size.width < NARROW) target.addScaledVector(TOWARDS_CAMERA, footprintBox(footprint).d * 0.9 + 10);
+  return target;
+}
+
 function homeTarget(footprint, floor, size) {
   const box = footprintBox(footprint);
-  const target = new THREE.Vector3(box.cx + 2, floor * STOREY_H + 1, box.cz + 2);
-  if (size.width < NARROW) target.addScaledVector(TOWARDS_CAMERA, box.d * 0.9 + 10);
-  return target;
+  return phoneOffset(new THREE.Vector3(box.cx + 2, floor * STOREY_H + 1, box.cz + 2), size, footprint);
 }
 
 function CameraRig({ handle, footprint, floor }) {
@@ -69,7 +72,7 @@ function CameraRig({ handle, footprint, floor }) {
       },
       rotate: () => controls.setAzimuthalAngle(controls.getAzimuthalAngle() + ROTATE_STEP),
       focus: ([x, y, z]) => {
-        goal.current.target = new THREE.Vector3(x, y, z);
+        goal.current.target = phoneOffset(new THREE.Vector3(x, y, z), size, footprint);
       },
       reset: () => {
         goal.current = { zoom: fitZoom(size, footprint, floor), target: homeTarget(footprint, floor, size) };
@@ -107,6 +110,7 @@ const MOONLIGHT = "#9fb2ff";
 
 export default function GameScene({ view, floor, placing, selection, onSelect, onPlace, cameraHandle, darkness, onVanTrip }) {
   const P = palette();
+  const pick = placing ? null : onSelect;
   const machines = view.machines.filter((m) => m.storey === floor);
   const workers = view.workers.filter((w) => w.storey === floor);
   const slots = view.freeSlots.filter((s) => s.storey === floor);
@@ -144,16 +148,16 @@ export default function GameScene({ view, floor, placing, selection, onSelect, o
           machine={machine}
           cloth={machine.cloth}
           selected={selection?.type === "machine" && selection.id === machine.id}
-          onSelect={() => onSelect({ type: "machine", id: machine.id })}
+          onSelect={pick && (() => pick({ type: "machine", id: machine.id }))}
         />
       ))}
       {machines.filter((m) => m.tag).map((machine) => (
-        <MachineTag key={`tag:${machine.id}`} machine={machine} text={machine.tag} tone={machine.tagTone} onSelect={() => onSelect({ type: "machine", id: machine.id })} />
+        <MachineTag key={`tag:${machine.id}`} machine={machine} text={machine.tag} tone={machine.tagTone} onSelect={pick ? () => pick({ type: "machine", id: machine.id }) : null} />
       ))}
       {placing && slots.map((slot) => (
         <SlotTile key={`${slot.storey}:${slot.col}:${slot.row}`} slot={slot} placing={placing} onPlace={() => onPlace(slot)} />
       ))}
-      <Workers workers={workers} footprint={view.footprint} selection={selection} onSelect={onSelect} />
+      <Workers workers={workers} footprint={view.footprint} selection={selection} onSelect={pick} />
       <Van P={P} dispatches={view.dispatches} onTrip={onVanTrip} />
     </Canvas>
   );

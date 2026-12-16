@@ -247,7 +247,7 @@ export default function Game() {
         </div>
         {placing && (
           <div className="ktycoon-banner">
-            <span>Click a glowing slot to place the {MACHINES[placing].name.toLowerCase()}.</span>
+            <span>Pick a glowing slot for the {MACHINES[placing].name.toLowerCase()}.</span>
             <button type="button" onClick={() => setPlacing(null)}>Cancel</button>
           </div>
         )}
